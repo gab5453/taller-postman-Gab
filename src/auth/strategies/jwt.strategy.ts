@@ -125,7 +125,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     return {
       userId: payload.sub,      // Mapeamos "sub" a "userId" para mayor claridad
       email: payload.email,     // Email del usuario autenticado
-      nombre: payload.nombre,   // Nombre del usuario autenticado
+      name: payload.name,   // Nombre del usuario autenticado
     };
     
     // NOTA AVANZADA: Aquí podríamos hacer validaciones adicionales:

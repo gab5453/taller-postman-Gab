@@ -8,7 +8,7 @@ export class UsersController {
 
   // Permite crear un usuario directamente (útil para pruebas)
   @Post()
-  create(@Body() createUserDto: Omit<User, 'id' | 'fechaRegistro'>) {
+  create(@Body() createUserDto: Omit<User, 'id' | 'createdAt'>) {
     return this.usersService.create(createUserDto);
   }
 

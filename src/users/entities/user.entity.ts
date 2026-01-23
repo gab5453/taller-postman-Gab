@@ -2,11 +2,11 @@ export class User {
     //Identificador único del usuario
   id: number;
     //Nombre completo del usuario
-  nombre: string;
+  name: string;
     //Correo electrónico (se usará como username para el login)
   email: string;
     //Contraseña encriptada
-  contrasena: string;
+  password: string;
     //Fecha en la que se registró el usuario
-  fechaRegistro: Date;
+  createdAt: Date;
 }

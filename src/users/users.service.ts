@@ -8,11 +8,11 @@ export class UsersService {
   private idCounter = 1;
 
   // Crear nuevo usuario
-  create(userData: Omit<User, 'id' | 'fechaRegistro'>): User {
+  create(userData: Omit<User, 'id' | 'createdAt'>): User {
     const newUser: User = {
       id: this.idCounter++,
       ...userData,
-      fechaRegistro: new Date(),
+      createdAt: new Date(),
     };
     this.users.push(newUser);
     return newUser;
@@ -37,7 +37,7 @@ export class UsersService {
    * Retorna la lista de usuarios, pero elimina el campo 'contrasena'
    * de cada objeto por seguridad.
    */
-  findAll(): Omit<User, 'contrasena'>[] {
-    return this.users.map(({ contrasena, ...rest }) => rest);
+  findAll(): Omit<User, 'password'>[] {
+    return this.users.map(({ password, ...rest }) => rest);
   }
 }

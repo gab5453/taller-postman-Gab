@@ -6,5 +6,5 @@ export class LoginDto {
 
   @IsString()
   @MinLength(1, { message: 'La contraseña es obligatoria' })
-  contrasena: string;
+  password: string;
 }

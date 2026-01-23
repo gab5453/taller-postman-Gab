@@ -28,16 +28,16 @@ export class AuthService {
     }
 
     // 2. Hashea la contraseña (10 rondas de sal es el estándar)
-    const hashedPassword = await bcrypt.hash(registerDto.contrasena, 10);
+    const hashedPassword = await bcrypt.hash(registerDto.password, 10);
 
     // 3. Crea el usuario con la contraseña encriptada
     const newUser = this.usersService.create({
       ...registerDto,
-      contrasena: hashedPassword,
+      password: hashedPassword,
     });
 
     // 4. Retorna usuario sin contraseña (Seguridad)
-    const { contrasena, ...result } = newUser;
+    const { password, ...result } = newUser;
     return {
       message: 'Usuario registrado exitosamente',
       user: result,
@@ -56,13 +56,13 @@ export class AuthService {
       throw new UnauthorizedException('Credenciales inválidas');
     }
 
-    const isPasswordValid = await bcrypt.compare(loginDto.contrasena, user.contrasena);
+    const isPasswordValid = await bcrypt.compare(loginDto.password, user.password);
     if (!isPasswordValid) {
       throw new UnauthorizedException('Credenciales inválidas');
     }
 
     // 3. Genera token JWT
-    const payload = { sub: user.id, email: user.email, nombre: user.nombre };
+    const payload = { sub: user.id, email: user.email, name: user.name };
 
     // 4. Retornamos el token de acceso
     return {
@@ -70,7 +70,7 @@ export class AuthService {
       user: {
         id: user.id,
         email: user.email,
-        nombre: user.nombre
+        name: user.name
       }
     };
   }
@@ -85,7 +85,7 @@ export class AuthService {
     }
 
     // Retornamos el perfil limpio (sin contraseña)
-    const { contrasena, ...result } = user;
+    const { password, ...result } = user;
     return result;
   }
 }
